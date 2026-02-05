@@ -3,9 +3,33 @@
 [ext_resource type="Texture2D" uid="uid://ec5c2defju86" path="res://icon.svg" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://dytao8ohje3oy" path="res://sprite_2d.gd" id="2_0xm2m"]
 
-[node name="Node2D" type="Node2D" unique_id=274427445]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
+size = Vector2(130, 128)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1109397447]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(129.5, 127.5)
+
+[node name="Node2D (main)" type="Node2D" unique_id=274427445]
+position = Vector2(66, 67)
+
+[node name="Player (CharacterBody2D)" type="CharacterBody2D" parent="." unique_id=888934356]
 position = Vector2(65, 64)
-texture = ExtResource("1_ig7tw")
 script = ExtResource("2_0xm2m")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player (CharacterBody2D)" unique_id=807289387]
+position = Vector2(99, -66)
+texture = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player (CharacterBody2D)" unique_id=1414532021]
+position = Vector2(100, -65)
+shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="Wall" type="StaticBody2D" parent="." unique_id=1541819783]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=1029152379]
+position = Vector2(-0.75, -1.75)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="Sprite2D" type="Sprite2D" parent="Wall" unique_id=1823931545]
+position = Vector2(-1, -2)
+texture = ExtResource("1_ig7tw")
